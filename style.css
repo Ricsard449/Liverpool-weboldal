@@ -1,0 +1,195 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1b2633;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1120px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Csak az aktív oldal látszik */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Vissza a főoldalra gomb */
+.back-btn {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #C8102E;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #a00d25;
+    transform: translateX(-3px);
+}
+
+/* Főoldal piros doboz (Hero) */
+.hero {
+    background: linear-gradient(135deg, #C8102E 0%, #7a091b 100%);
+    padding: 65px 30px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 35px;
+    border-bottom: 4px solid #F6EB61;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #ffffff;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #ffffff;
+    opacity: 0.92;
+}
+
+/* Nagy kártyák (4 kártyához is kényelmes) */
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.home-card {
+    background-color: #1e1e1e;
+    padding: 28px 22px;
+    border-radius: 12px;
+    border-top: 4px solid #C8102E;
+    min-height: 220px;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.home-card:hover {
+    transform: translateY(-6px);
+    background-color: #272727;
+    border-top-color: #F6EB61;
+}
+
+.card-icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+}
+
+.home-card h3 {
+    font-size: 23px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.home-card p {
+    font-size: 15px;
+    color: #e0e0e0;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.card-link {
+    color: #F6EB61;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* Aloldalak címsora */
+h2 {
+    margin-bottom: 20px;
+    border-left: 5px solid #C8102E;
+    padding-left: 12px;
+    color: #ffffff;
+}
+
+/* Eredménytábla kártyák */
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.match-card {
+    background-color: #1e1e1e;
+    padding: 18px;
+    border-radius: 10px;
+    border-top: 3px solid #C8102E;
+}
+
+.match-date {
+    display: block;
+    font-size: 12px;
+    color: #bbbbbb;
+    margin-bottom: 10px;
+}
+
+.match-teams {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+.score {
+    background-color: #C8102E;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+
+/* Tabella */
+.league-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.league-table th,
+.league-table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #333333;
+    color: #ffffff;
+}
+
+.league-table th {
+    background-color: #C8102E;
+}
+
+.league-table td:nth-child(2) {
+    text-align: left;
+}
+
+.lfc-row {
+    background-color: rgba(200, 16, 46, 0.25);
+    font-weight: bold;
+}

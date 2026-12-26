@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liverpool FC – 2026/27 Szezon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <!-- FŐOLDAL -->
+        <section id="fooldal" class="tab-content active">
+            <div class="hero">
+                <h1>You'll Never Walk Alone</h1>
+                <p>Kövesd a Liverpool FC 2026/27-es szezonját egy helyen.</p>
+            </div>
+
+            <div class="home-cards">
+                <div class="home-card" onclick="window.location.href='naptar.html'">
+                    <div class="card-icon">📅</div>
+                    <h3>Naptár</h3>
+                    <p>Augusztustól májusig minden mérkőzés és havi játékoskép.</p>
+                    <span class="card-link">Ugrás a naptárhoz →</span>
+                </div>
+
+                <div class="home-card" onclick="window.location.href='eredmenytabla.html'">
+                    <div class="card-icon">⚽</div>
+                    <h3>Eredménytábla</h3>
+                    <p>Lejátszott mérkőzések eredményei és a következő rangadók.</p>
+                    <span class="card-link">Eredmények megtekintése →</span>
+                </div>
+
+                <div class="home-card" onclick="window.location.href='tabella.html'">
+                    <div class="card-icon">🏆</div>
+                    <h3>Tabella</h3>
+                    <p>A Premier League aktuális állása és pontszámai.</p>
+                    <span class="card-link">Tabella megnyitása →</span>
+                </div>
+
+                <div class="home-card" onclick="window.location.href='jatekosok.html'">
+                    <div class="card-icon">👕</div>
+                    <h3>Játékosaink</h3>
+                    <p>A keret tagjai fotóval, poszttal és mezszámmal.</p>
+                    <span class="card-link">Keret megnyitása →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. NAPTÁR (tartalékként meghagyva, külön oldalra irányítva) -->
+        <section id="naptar" class="tab-content">
+            <a href="index.html" class="back-btn">← Főoldal</a>
+            <h2>Meccsnaptár</h2>
+            <p>A naptár külön oldalon érhető el: <a href="naptar.html">naptar.html</a></p>
+        </section>
+
+        <!-- 2. EREDMÉNYTÁBLA (tartalékként meghagyva, külön oldalra irányítva) -->
+        <section id="eredmenyek" class="tab-content">
+            <a href="index.html" class="back-btn">← Főoldal</a>
+            <h2>Eredménytábla</h2>
+            <p>Az eredménytábla külön oldalon érhető el: <a href="eredmenytabla.html">eredmenytabla.html</a></p>
+        </section>
+
+        <!-- 3. TABELLA (tartalékként meghagyva, külön oldalra irányítva) -->
+        <section id="tabella" class="tab-content">
+            <a href="index.html" class="back-btn">← Főoldal</a>
+            <h2>Premier League Tabella</h2>
+            <p>A tabella külön oldalon érhető el: <a href="tabella.html">tabella.html</a></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

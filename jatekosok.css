@@ -1,0 +1,216 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1b2633;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.squad-container {
+    max-width: 1180px;
+    margin: 35px auto;
+    padding: 0 20px 60px;
+}
+
+.back-btn {
+    display: inline-block;
+    background-color: #C8102E;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #a00d25;
+    transform: translateX(-3px);
+}
+
+h1 {
+    margin-bottom: 20px;
+    border-left: 5px solid #C8102E;
+    padding-left: 12px;
+    font-size: 28px;
+}
+
+/* Felső fülek: Keret / LOAN / FOREVER */
+.squad-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.squad-tab {
+    background-color: #181a1d;
+    color: #ffffff;
+    border: 1px solid #3a424d;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.squad-tab.active,
+.squad-tab:hover {
+    background-color: #C8102E;
+    border-color: #F6EB61;
+    font-weight: bold;
+}
+
+/* Manager kiemelt középső blokk */
+.manager-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 36px;
+}
+
+.manager-card {
+    width: 100%;
+    max-width: 340px;
+    background-color: #181a1d;
+    border-radius: 14px;
+    overflow: hidden;
+    border-top: 4px solid #F6EB61;
+    border-bottom: 3px solid #C8102E;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.manager-role {
+    background-color: #C8102E;
+    color: #F6EB61;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 12px;
+}
+
+/* Szekciók és alszekciók */
+.position-section {
+    margin-bottom: 34px;
+}
+
+.section-title {
+    font-size: 20px;
+    color: #F6EB61;
+    border-left: 4px solid #C8102E;
+    padding-left: 12px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.subsection-title {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin: 16px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #2c3542;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Játékos kártyák */
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 14px;
+}
+
+.player-card {
+    background-color: #181a1d;
+    border-radius: 12px;
+    overflow: hidden;
+    border-top: 3px solid #C8102E;
+    border-bottom: 2px solid #2b323b;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.player-card:hover {
+    transform: translateY(-4px);
+    border-top-color: #F6EB61;
+}
+
+.player-photo-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 4.3;
+    background-color: #121519;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+.player-info {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.player-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-pos {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.player-number {
+    background-color: #C8102E;
+    color: #F6EB61;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* FOREVER kártya speciális kiemelés */
+.forever-card {
+    border-top-color: #F6EB61;
+    border-bottom-color: #F6EB61;
+}
+
+.forever-tag {
+    background-color: rgba(246, 235, 97, 0.14);
+    color: #F6EB61;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    text-align: center;
+    letter-spacing: 0.8px;
+}

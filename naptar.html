@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liverpool FC – Naptár (2026/27)</title>
+    <link rel="stylesheet" href="naptar.css">
+</head>
+<body>
+
+    <main class="calendar-container">
+        <a href="index.html" class="back-btn">← Főoldal</a>
+
+        <h1>Liverpool FC – 2026/27 Naptár</h1>
+
+        <div class="calendar-shell">
+            <div class="calendar-toolbar">
+                <button class="pager-btn" id="prevBtn" type="button">← Előző</button>
+                <div class="month-pills" id="monthPills"></div>
+                <button class="pager-btn" id="nextBtn" type="button">Következő →</button>
+            </div>
+
+            <div class="calendar-meta">
+                <h2 id="monthTitle">2026. Augusztus</h2>
+                <span id="monthCounter">1 / 10</span>
+            </div>
+
+            <div class="image-frame">
+                <img id="calendarImage" src="kepek/1.png" alt="2026. Augusztus naptár">
+                <p id="imageError" class="image-error" hidden>
+                    Nem található ez a kép: <strong id="missingPath"></strong>.
+                    Ellenőrizd a kiterjesztést a <code>naptar.js</code> tetején (<code>IMAGE_EXT</code>).
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="naptar.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1b2633;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.table-container {
+    max-width: 1120px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.back-btn {
+    display: inline-block;
+    background-color: #C8102E;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #a00d25;
+    transform: translateX(-3px);
+}
+
+h1 {
+    margin-bottom: 18px;
+    border-left: 5px solid #C8102E;
+    padding-left: 12px;
+    font-size: 28px;
+}
+
+/* Jelmagyarázat */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.legend-item {
+    background-color: #181a1d;
+    border: 1px solid #333b46;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #e2e8f0;
+}
+
+.legend-item.ucl { border-left: 4px solid #2ecc71; }
+.legend-item.uel { border-left: 4px solid #3498db; }
+.legend-item.rel { border-left: 4px solid #e74c3c; }
+.legend-item.lfc { border-left: 4px solid #F6EB61; color: #F6EB61; font-weight: bold; }
+
+/* Táblázat keret */
+.table-wrap {
+    background-color: #181a1d;
+    border-top: 4px solid #C8102E;
+    border-bottom: 3px solid #F6EB61;
+    border-radius: 14px;
+    overflow-x: auto;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.league-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+}
+
+.league-table th,
+.league-table td {
+    padding: 13px 14px;
+    text-align: center;
+    border-bottom: 1px solid #2a313b;
+}
+
+.league-table th {
+    background-color: #C8102E;
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+}
+
+.league-table td:nth-child(2) {
+    text-align: left;
+    font-weight: 600;
+}
+
+.league-table tbody tr:hover {
+    background-color: #22272f;
+}
+
+/* Zónajelölések */
+.zone-ucl td:first-child { border-left: 4px solid #2ecc71; }
+.zone-uel td:first-child { border-left: 4px solid #3498db; }
+.zone-rel td:first-child { border-left: 4px solid #e74c3c; }
+
+/* Liverpool kiemelés */
+.lfc-row {
+    background-color: rgba(200, 16, 46, 0.28) !important;
+    font-weight: bold;
+}
+
+.lfc-row td:nth-child(2) {
+    color: #F6EB61;
+}
+
+.pos-badge {
+    font-weight: bold;
+}
+
+.pts-cell {
+    font-weight: bold;
+    color: #F6EB61;
+}
