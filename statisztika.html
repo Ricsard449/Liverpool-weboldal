@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liverpool FC – Szezonstatisztika (2026/27)</title>
+    <link rel="stylesheet" href="statisztika.css">
+</head>
+<body>
+
+    <main class="stats-container">
+        <a href="index.html" class="back-btn">← Főoldal</a>
+
+        <h1>Liverpool FC – Statisztika Premier League (2026/27)</h1>
+        <p class="subtitle">Összesített mutatók, top játékosok és teljes keretbontás.</p>
+<div class="comp-switch" role="tablist" aria-label="Sorozat kiválasztása">
+    <button type="button" class="comp-btn active" data-comp="pl" role="tab" aria-selected="true">
+        Premier League
+    </button>
+    <button type="button" class="comp-btn" data-comp="ucl" role="tab" aria-selected="false">
+        Bajnokok Ligája
+    </button>
+    <button type="button" class="comp-btn" data-comp="fa" role="tab" aria-selected="false">
+        FA Cup
+    </button>
+    <button type="button" class="comp-btn" data-comp="efl" role="tab" aria-selected="false">
+        EFL Cup
+    </button>
+</div>
+        <!-- Kiemelt kártyák (a kért 8 mutató) -->
+        <section class="kpi-grid" id="kpiGrid" aria-label="Fő statisztikák"></section>
+
+        <!-- Részletes játékosbontás (rendezhető / szűrhető) -->
+        <section class="table-section">
+            <div class="section-header">
+                <h2>Játékosonkénti bontás</h2>
+                <div class="controls">
+                    <input type="search" id="playerSearch" placeholder="Keresés játékosra..." aria-label="Keresés játékosra">
+                    <select id="sortSelect" aria-label="Rendezés">
+                        <option value="goals">Gólok szerint</option>
+                        <option value="assists">Gólpasszok szerint</option>
+                        <option value="minutes">Játszott percek</option>
+                        <option value="distance">Megtett táv (km)</option>
+                        <option value="sprints">Sprintek száma</option>
+                        <option value="topSpeed">Csúcssebesség (km/h)</option>
+                        <option value="yellow">Sárga lapok</option>
+                        <option value="red">Piros lapok</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Játékos</th>
+                            <th>Gól</th>
+                            <th>Gólpassz</th>
+                            <th>Perc</th>
+                            <th>Táv (km)</th>
+                            <th>Sprint</th>
+                            <th>Max (km/h)</th>
+                            <th>🟨</th>
+                            <th>🟥</th>
+                        </tr>
+                    </thead>
+                    <tbody id="statsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="statisztika.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1b2633;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.stats-container {
+    max-width: 1120px;
+    margin: 35px auto;
+    padding: 0 20px 50px;
+}
+
+.back-btn {
+    display: inline-block;
+    background-color: #C8102E;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #a00d25;
+    transform: translateX(-3px);
+}
+
+h1 {
+    border-left: 5px solid #C8102E;
+    padding-left: 12px;
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* 8 kiemelt kártya */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.kpi-card {
+    background-color: #181a1d;
+    border: 1px solid #2d3540;
+    border-top: 3px solid #C8102E;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.kpi-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.kpi-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: #F6EB61;
+    margin-bottom: 4px;
+}
+
+.kpi-sub {
+    font-size: 13px;
+    color: #e2e8f0;
+}
+
+/* Táblázat szekció */
+.section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+    border-left: 4px solid #F6EB61;
+    padding-left: 10px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.controls input,
+.controls select {
+    background-color: #181a1d;
+    color: #ffffff;
+    border: 1px solid #333b46;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.table-wrap {
+    background-color: #181a1d;
+    border-top: 4px solid #C8102E;
+    border-bottom: 3px solid #F6EB61;
+    border-radius: 14px;
+    overflow-x: auto;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.stats-table th,
+.stats-table td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid #2a313b;
+    font-size: 14px;
+}
+
+.stats-table th {
+    background-color: #C8102E;
+    color: #ffffff;
+}
+
+.stats-table td:nth-child(2) {
+    text-align: left;
+    font-weight: 600;
+}
+
+.stats-table tbody tr:hover {
+    background-color: #22272f;
+}
+
+@media (max-width: 960px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+    h1 {
+        font-size: 22px;
+    }
+}
+.comp-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.comp-btn {
+    background-color: #181a1d;
+    color: #e2e8f0;
+    border: 1px solid #333b46;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.comp-btn:hover {
+    border-color: #C8102E;
+    color: #ffffff;
+}
+
+.comp-btn.active {
+    background-color: #C8102E;
+    border-color: #C8102E;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(200, 16, 46, 0.35);
+}
