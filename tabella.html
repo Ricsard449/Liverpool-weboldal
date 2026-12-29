@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liverpool FC – Premier League Tabella (2026/27)</title>
+    <title>Liverpool FC – Tabella (2026/27)</title>
     <link rel="stylesheet" href="tabella.css">
 </head>
 <body>
@@ -11,9 +11,18 @@
     <main class="table-container">
         <a href="index.html" class="back-btn">← Főoldal</a>
 
-        <h1>Premier League Tabella (2026/27)</h1>
+        <h1 id="tableTitle">Premier League Tabella (2026/27)</h1>
 
-        <div class="legend">
+        <div class="league-switch" role="tablist" aria-label="Sorozat kiválasztása">
+            <button type="button" class="league-btn active" data-league="pl" role="tab" aria-selected="true">
+                Premier League
+            </button>
+            <button type="button" class="league-btn" data-league="ucl" role="tab" aria-selected="false">
+                Bajnokok Ligája
+            </button>
+        </div>
+
+        <div class="legend" id="tableLegend">
             <span class="legend-item ucl">Bajnokok Ligája (1–4.)</span>
             <span class="legend-item uel">Európa-liga (5.)</span>
             <span class="legend-item rel">Kiesés (18–20.)</span>
