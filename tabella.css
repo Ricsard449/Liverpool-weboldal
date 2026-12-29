@@ -36,10 +36,42 @@ body {
 }
 
 h1 {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     border-left: 5px solid #C8102E;
     padding-left: 12px;
     font-size: 28px;
+}
+
+/* Sorozatváltó gombok (PL / BL) */
+.league-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.league-btn {
+    background-color: #181a1d;
+    color: #e2e8f0;
+    border: 1px solid #333b46;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.league-btn:hover {
+    border-color: #C8102E;
+    color: #ffffff;
+}
+
+.league-btn.active {
+    background-color: #C8102E;
+    border-color: #C8102E;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(200, 16, 46, 0.35);
 }
 
 /* Jelmagyarázat */
@@ -125,4 +157,33 @@ h1 {
 .pts-cell {
     font-weight: bold;
     color: #F6EB61;
+}
+
+/* Mobil finomhangolás */
+@media (max-width: 600px) {
+    .table-container {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .league-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .league-table {
+        min-width: 520px;
+    }
+
+    .league-table th,
+    .league-table td {
+        padding: 10px 8px;
+        font-size: 12.5px;
+    }
 }
