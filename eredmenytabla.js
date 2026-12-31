@@ -25,8 +25,8 @@ const MATCHES = [
     { home: "Liverpool", away: "Bournemouth", score: "4 - 2", comp: "EFL Cup", date: "", result: "win" },
     { home: "Liverpool", away: "Tottenham Hotspurs", score: "2 - 1", comp: "Premier League", date: "", result: "win" },
 
-    { home: "Hull City", away: "Liverpool", score: "- : -", comp: "Premier League", date: "", result: "upcoming" },
-    { home: "Aston Villa", away: "Liverpool", score: "- : -", comp: "Premier League", date: "", result: "upcoming" },
+    { home: "Hull City", away: "Liverpool", score: "1 : 1", comp: "Premier League", date: "", result: "upcoming" },
+    { home: "Aston Villa", away: "Liverpool", score: "2 : 5", comp: "Premier League", date: "", result: "upcoming" },
     { home: "Liverpool", away: "Coventry City", score: "- : -", comp: "Premier League", date: "", result: "upcoming" },
     { home: "Sunderland", away: "Liverpool", score: "- : -", comp: "Premier League", date: "", result: "upcoming" },
     { home: "Nottingham Forest", away: "Liverpool", score: "- : -", comp: "FA Cup", date: "", result: "upcoming" },
