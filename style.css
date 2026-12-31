@@ -11,6 +11,14 @@ body {
     min-height: 100vh;
 }
 
+a,
+a:link,
+a:visited,
+a:hover,
+a:active {
+    text-decoration: none;
+}
+
 .container {
     max-width: 1120px;
     margin: 40px auto;
@@ -27,7 +35,9 @@ body {
 }
 
 /* Vissza a főoldalra gomb */
-.back-btn {
+.back-btn,
+.back-btn:link,
+.back-btn:visited {
     display: inline-block;
     text-decoration: none;
     background-color: #C8102E;
@@ -78,13 +88,21 @@ body {
     gap: 20px;
 }
 
-.home-card {
+.home-card,
+.home-card:link,
+.home-card:visited,
+.home-card:hover,
+.home-card:active {
     background-color: #1e1e1e;
     padding: 28px 22px;
     border-radius: 12px;
     border-top: 4px solid #C8102E;
     min-height: 220px;
     cursor: pointer;
+    color: #ffffff;
+    text-decoration: none;
+    text-decoration-line: none;
+    text-decoration-color: transparent;
     transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
     display: flex;
     flex-direction: column;
@@ -119,6 +137,17 @@ body {
     color: #F6EB61;
     font-weight: bold;
     font-size: 15px;
+    text-decoration: none;
+}
+
+.home-card:visited h3,
+.home-card:visited p,
+.home-card:visited .card-icon {
+    color: #ffffff;
+}
+
+.home-card:visited .card-link {
+    color: #F6EB61;
 }
 
 /* Aloldalak címsora */
