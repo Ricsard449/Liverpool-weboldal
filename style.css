@@ -11,14 +11,6 @@ body {
     min-height: 100vh;
 }
 
-a,
-a:link,
-a:visited,
-a:hover,
-a:active {
-    text-decoration: none;
-}
-
 .container {
     max-width: 1120px;
     margin: 40px auto;
@@ -81,11 +73,33 @@ a:active {
     opacity: 0.92;
 }
 
-/* Nagy kártyák (4 kártyához is kényelmes) */
+/* Nagy kártyák (4 oszlop) */
 .home-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
+    align-items: stretch;
+}
+
+/* Második sor: Statisztika és Kezdő felállás egymás mellett */
+.home-cards-second {
+    margin-top: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+    .home-cards,
+    .home-cards-second {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .home-cards,
+    .home-cards-second {
+        grid-template-columns: 1fr;
+    }
 }
 
 .home-card,
@@ -98,11 +112,11 @@ a:active {
     border-radius: 12px;
     border-top: 4px solid #C8102E;
     min-height: 220px;
+    min-width: 0;
+    overflow: hidden;
     cursor: pointer;
-    color: #ffffff;
     text-decoration: none;
-    text-decoration-line: none;
-    text-decoration-color: transparent;
+    color: inherit;
     transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
     display: flex;
     flex-direction: column;
@@ -137,17 +151,6 @@ a:active {
     color: #F6EB61;
     font-weight: bold;
     font-size: 15px;
-    text-decoration: none;
-}
-
-.home-card:visited h3,
-.home-card:visited p,
-.home-card:visited .card-icon {
-    color: #ffffff;
-}
-
-.home-card:visited .card-link {
-    color: #F6EB61;
 }
 
 /* Aloldalak címsora */
