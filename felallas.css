@@ -1,0 +1,658 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1b2633;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+a,
+a:link,
+a:visited,
+a:hover,
+a:active {
+    text-decoration: none;
+}
+
+.lineup-container {
+    max-width: 1120px;
+    margin: 35px auto;
+    padding: 0 20px 50px;
+}
+
+.back-btn,
+.back-btn:link,
+.back-btn:visited {
+    display: inline-block;
+    background-color: #C8102E;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #a00d25;
+    transform: translateX(-3px);
+}
+
+.lineup-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    border-left: 5px solid #C8102E;
+    padding-left: 12px;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.status-badge {
+    background-color: #181a1d;
+    border: 1px solid #F6EB61;
+    color: #F6EB61;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.status-badge.official {
+    background-color: #C8102E;
+    border-color: #C8102E;
+    color: #ffffff;
+}
+
+.mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.mode-btn {
+    background-color: #181a1d;
+    color: #e2e8f0;
+    border: 1px solid #333b46;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.mode-btn:hover {
+    border-color: #F6EB61;
+}
+
+.mode-btn.active {
+    background-color: #C8102E;
+    border-color: #C8102E;
+    color: #ffffff;
+}
+
+.mode-btn.totw-btn.active {
+    background-color: #1e3a8a;
+    border-color: #F6EB61;
+    color: #ffffff;
+}
+
+/* Hét csapata fordulószűrő sáv */
+.totw-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background-color: #181a1d;
+    border: 1px solid #2d3540;
+    border-left: 4px solid #F6EB61;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.totw-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #cbd5e1;
+}
+
+.totw-select {
+    background-color: #1c2027;
+    color: #ffffff;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 210px;
+}
+
+.totw-select:focus {
+    outline: none;
+    border-color: #F6EB61;
+}
+
+.totw-round-badge {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 800;
+    color: #F6EB61;
+    background-color: rgba(246, 235, 97, 0.12);
+    border: 1px solid rgba(246, 235, 97, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.pitch-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Taktikai pálya */
+.pitch {
+    position: relative;
+    min-height: 760px;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-top: 4px solid #C8102E;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(20, 83, 45, 0.72) 0px,
+            rgba(20, 83, 45, 0.72) 86px,
+            rgba(22, 101, 52, 0.72) 86px,
+            rgba(22, 101, 52, 0.72) 172px
+        );
+    padding: 36px 18px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.pitch::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+/* Csapatátlag a pálya jobb felső sarkában */
+.pitch-team-rating {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    z-index: 2;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Alsó sarok-jelvények (menedzser / játékvezető) */
+.pitch-corner {
+    position: absolute;
+    bottom: 22px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: rgba(24, 26, 29, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.pitch-corner-label {
+    color: #F6EB61;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.pitch-corner-bl {
+    left: 22px;
+}
+
+.pitch-corner-br {
+    right: 22px;
+}
+
+.pitch-line {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.player-token {
+    position: relative;
+    background-color: #181a1d;
+    border: 2px solid #F6EB61;
+    border-radius: 10px;
+    padding: 8px 10px;
+    min-width: 108px;
+    text-align: center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.player-token.gk {
+    border-color: #38bdf8;
+}
+
+.player-token.is-captain {
+    box-shadow: 0 0 0 2px rgba(246, 235, 97, 0.35), 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+.player-token.is-motm {
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55), 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+
+.player-token.is-red-card {
+    border-color: #ef4444;
+}
+
+/* Meccs embere (csillag a bal felső sarokban) */
+.motm-badge {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #f59e0b;
+    color: #181a1d;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #181a1d;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    z-index: 2;
+}
+
+.captain-badge {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #F6EB61;
+    color: #181a1d;
+    font-size: 12px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #181a1d;
+}
+
+.player-num {
+    display: inline-block;
+    background-color: #C8102E;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+}
+
+.player-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.player-pos {
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+/* Gól, gólpassz és lapjelvények a pályán */
+.player-events {
+    margin-top: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.event-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.3;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.event-goal {
+    background-color: rgba(22, 163, 74, 0.28);
+    color: #86efac;
+    border-color: rgba(74, 222, 128, 0.45);
+}
+
+.event-assist {
+    background-color: rgba(56, 189, 248, 0.24);
+    color: #bae6fd;
+    border-color: rgba(125, 211, 252, 0.45);
+}
+
+.event-yellow {
+    background-color: rgba(234, 179, 8, 0.24);
+    color: #fde047;
+    border-color: rgba(250, 204, 21, 0.55);
+}
+
+.event-red {
+    background-color: rgba(220, 38, 38, 0.3);
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.6);
+}
+
+.event-second-yellow {
+    background-color: rgba(234, 88, 12, 0.28);
+    color: #fdba74;
+    border-color: rgba(251, 146, 60, 0.6);
+}
+
+/* Játékos-kártya alatti értékelés-jelvény */
+.player-rating {
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.25;
+    display: inline-block;
+}
+
+/* Oldalsáv */
+.squad-panel {
+    background-color: #181a1d;
+    border: 1px solid #2d3540;
+    border-top: 4px solid #C8102E;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.squad-panel h2 {
+    font-size: 20px;
+    border-left: 4px solid #F6EB61;
+    padding-left: 10px;
+    margin-bottom: 2px;
+}
+
+.formation-label {
+    color: #F6EB61;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: -10px;
+}
+
+.player-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.player-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1c2027;
+    border: 1px solid #2a313c;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+}
+
+.player-list li.bench-empty {
+    background-color: #15181d;
+    border-style: dashed;
+    border-color: #2b323d;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.player-list span:last-child {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.inline-cap {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background-color: #F6EB61;
+    color: #181a1d;
+    font-size: 10px;
+    font-weight: 900;
+    vertical-align: middle;
+}
+
+/* CSERÉK blokk */
+.bench-section {
+    padding-top: 14px;
+    border-top: 1px solid #2d3540;
+}
+
+.bench-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.bench-title {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: #F6EB61;
+    border-left: 3px solid #C8102E;
+    padding-left: 8px;
+    text-transform: uppercase;
+}
+
+.bench-meta {
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.bench-list {
+    padding-right: 0;
+}
+
+.bench-events {
+    margin-left: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: middle;
+}
+
+.bench-motm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #f59e0b;
+    color: #181a1d;
+    font-size: 11px;
+    font-weight: 900;
+    vertical-align: middle;
+}
+
+.bench-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bench-rating {
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+/* Sofascore-ihlette értékelés-színek */
+.rating-red {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.rating-orange {
+    background-color: #ea580c;
+    color: #ffffff;
+}
+
+.rating-yellow {
+    background-color: #eab308;
+    color: #181a1d;
+}
+
+.rating-green {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+.rating-cyan {
+    background-color: #0284c7;
+    color: #ffffff;
+}
+
+.rating-blue {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}
+
+/* SÉRÜLTEK blokk */
+.injury-section {
+    padding-top: 14px;
+    border-top: 1px solid #2d3540;
+}
+
+.injury-title {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: #f87171;
+    border-left: 3px solid #ef4444;
+    padding-left: 8px;
+    text-transform: uppercase;
+}
+
+.injury-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-right: 0;
+}
+
+.injury-item {
+    background-color: #24181c;
+    border: 1px solid #5c262d;
+    border-left: 3px solid #ef4444;
+    border-radius: 8px;
+    padding: 7px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.injury-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.injury-pos {
+    font-size: 11px;
+    color: #fca5a5;
+    font-weight: 700;
+}
+
+.injury-reason {
+    font-size: 11.5px;
+    color: #fecaca;
+}
+
+.note-box {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .pitch-layout {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .pitch {
+        min-height: 620px;
+    }
+
+    .totw-round-badge {
+        margin-left: 0;
+    }
+}
+.pitch.is-totw .player-num {
+    display: none;
+}

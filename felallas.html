@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liverpool FC – Kezdő felállás (2026/27)</title>
+    <link rel="stylesheet" href="felallas.css">
+</head>
+<body>
+
+    <main class="lineup-container">
+        <a href="index.html" class="back-btn">← Főoldal</a>
+
+        <header class="lineup-header">
+            <div>
+                <h1 id="matchTitle">Liverpool FC • Premier League</h1>
+                <p class="subtitle" id="matchMeta">2026/27 • Meccsnapi kezdőcsapat</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <span class="status-badge" id="sourceBadge" style="display: none;"></span>
+                <span class="status-badge" id="statusBadge">Lehetséges kezdő</span>
+            </div>
+        </header>
+
+        <div class="mode-switch" role="tablist" aria-label="Felállás állapota és Hét csapata">
+            <button type="button" class="mode-btn active" data-mode="predicted" role="tab" aria-selected="true">
+                Lehetséges kezdő
+            </button>
+            <button type="button" class="mode-btn" data-mode="official" role="tab" aria-selected="false">
+                Hivatalos kezdő
+            </button>
+            <button type="button" class="mode-btn totw-btn" data-mode="totw" data-comp="pl" role="tab" aria-selected="false">
+                PL Hét csapata
+            </button>
+            <button type="button" class="mode-btn totw-btn" data-mode="totw" data-comp="ucl" role="tab" aria-selected="false">
+                BL Hét csapata
+            </button>
+            <button type="button" class="mode-btn totw-btn" data-mode="totw" data-comp="fa" role="tab" aria-selected="false">
+                FA Cup Hét csapata
+            </button>
+            <button type="button" class="mode-btn totw-btn" data-mode="totw" data-comp="efl" role="tab" aria-selected="false">
+                EFL Cup Hét csapata
+            </button>
+        </div>
+
+        <div class="totw-toolbar" id="totwToolbar" style="display: none;">
+            <label for="totwRoundSelect" class="totw-label">Forduló kiválasztása:</label>
+            <select id="totwRoundSelect" class="totw-select"></select>
+            <span class="totw-round-badge" id="totwRoundBadge"></span>
+        </div>
+
+        <section class="pitch-layout">
+            <div class="pitch" id="pitchBoard" aria-label="Taktikai pálya"></div>
+
+            <aside class="squad-panel">
+                <h2 id="panelTitle">Meccsnapi keret</h2>
+                <p class="formation-label" id="formationLabel">Formáció: 4-2-3-1</p>
+
+                <div class="bench-section" id="benchSection" aria-label="Cserék">
+                    <div class="bench-header">
+                        <h3 class="bench-title">CSERÉK</h3>
+                        <span class="bench-meta" id="benchMeta"></span>
+                    </div>
+                    <ul class="player-list bench-list" id="benchList"></ul>
+                </div>
+
+                <div class="injury-section" id="injurySection" aria-label="Sérültek">
+                    <div class="bench-header">
+                        <h3 class="injury-title">SÉRÜLTEK</h3>
+                        <span class="bench-meta" id="injuryMeta"></span>
+                    </div>
+                    <ul class="injury-list" id="injuryList"></ul>
+                </div>
+            </aside>
+        </section>
+
+        <div class="note-box" id="lineupNote"></div>
+    </main>
+
+    <script src="felallas.js"></script>
+</body>
+</html>
